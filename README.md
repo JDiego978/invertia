@@ -1,6 +1,6 @@
 # InvertIA 📈
 
-> AI-powered investment analyzer with 3 independent agents, real-time market data, and quantitative models.
+> Investment analyzer: market data and quantitative indicators, explained by a language model. Beta.
 
 **Live demo:** _deploy your own (see setup below)_
 
@@ -8,15 +8,7 @@
 
 ## What it does
 
-InvertIA analyzes investment opportunities by combining real market data with three independent AI agents — each with a different bias — that argue and reach a consensus before generating a recommendation.
-
-| Agent | Focus |
-|-------|-------|
-| **RISK** | VaR, volatility, debt/equity, max drawdown, put/call ratio |
-| **RETURN** | Sharpe ratio, ROE, FCF, RSI momentum, MACD trend, backtest signal |
-| **REGIME** | Inflation, Fed rate, Fear & Greed, FinBERT news sentiment, insider activity, economic cycle |
-
-The system resolves conflicts between agents and flags when signals contradict each other (e.g. bullish RSI but insiders selling).
+A Python service collects market data and computes indicators (RSI, MACD, Sharpe ratio, volatility, value at risk). Those figures go to a language model, which writes the analysis and scores each asset from 0 to 100 from three angles: risk, return and market regime. The three angles come from a single prompt, and the score is the model's judgment.
 
 ---
 
@@ -33,7 +25,6 @@ The system resolves conflicts between agents and flags when signals contradict e
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Claude API](https://img.shields.io/badge/Claude_API-CC785C?style=flat-square&logo=anthropic&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq_(Llama_3.3_70B)-F55036?style=flat-square)
 
 **Data Sources**
@@ -57,15 +48,12 @@ The system resolves conflicts between agents and flags when signals contradict e
 
 ## Features
 
-- **Fast mode** — 3 opportunities analyzed in ~15s using Llama 3.3 70B via Groq
-- **Deep mode** — 5 opportunities with Claude's web search for latest news
+- **Analysis modes** — A quick one and a deeper one, both on Llama via Groq
 - **Multi-country** — Configurable by country, currency, and risk profile
 - **Portfolio manager** — Track holdings, simulate returns, calculate Kelly criterion
 - **History** — All past analyses stored locally via IndexedDB (no account needed)
 - **Learning guide** — Built-in glossary and educational content
 - **Precision tracker** — Record your own prediction accuracy over time
-- **PWA** — Works offline after first load
-- **Runs without backend** — Falls back to Claude-only mode if Python backend is down
 
 ---
 
@@ -80,7 +68,7 @@ The system resolves conflicts between agents and flags when signals contradict e
 ┌──────────────▼──────────────────────┐
 │         Next.js API Route           │
 │   fetches Python data engine →      │
-│   calls Claude/Groq with real data  │
+│   calls Groq with the data   │
 └──────┬──────────────────────────────┘
        │
 ┌──────▼────────┐    ┌──────────────────────────────┐
@@ -114,7 +102,6 @@ cd services && pip install -r requirements.txt && cd ..
 Create `.env.local` in the root:
 
 ```env
-ANTHROPIC_API_KEY=sk-ant-...       # Required — anthropic.com
 GROQ_API_KEY=gsk_...               # Required — console.groq.com (free)
 
 # Optional — app works without these, uses estimates instead
@@ -146,7 +133,7 @@ The repo includes `render.yaml` for the Python backend. Set env vars in both pla
 
 ## Disclaimer
 
-⚠️ InvertIA uses real market data and AI models for **informational purposes only**. Documented accuracy: ~65–75%. **This is not financial advice.** Always consult a certified advisor before investing.
+⚠️ InvertIA uses real market data and AI models for **informational purposes only**. **This is not financial advice.** Always consult a certified advisor before investing.
 
 ---
 
